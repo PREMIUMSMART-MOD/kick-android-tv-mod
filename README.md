@@ -9,14 +9,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PREMIUMSMART-MOD/kick-android-tv-mod/releases/latest/download/Kick-Android-TV-Patcher.apk"><img src="https://img.shields.io/badge/Download_the_patcher-APK-53FC18?style=for-the-badge&logo=android&logoColor=white&labelColor=0B0F0C" alt="Download the patcher APK"></a>
+  <a href="https://github.com/PREMIUMSMART-MOD/kick-android-tv-mod/releases/latest/download/Kick-Android-TV-Patcher.apk"><img src="https://img.shields.io/badge/Download_the_patcher-APK-245C37?style=for-the-badge&logo=android&logoColor=83F859&labelColor=202B24" alt="Download the patcher APK"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Patcher-0.1.2-53FC18?style=flat-square&labelColor=0B0F0C" alt="Patcher 0.1.2">
-  <img src="https://img.shields.io/badge/Kick-1.13.1_(213)-53FC18?style=flat-square&labelColor=0B0F0C" alt="Kick 1.13.1 (213)">
-  <img src="https://img.shields.io/badge/Android_TV-8.0%2B-53FC18?style=flat-square&labelColor=0B0F0C" alt="Android TV 8.0+">
-  <img src="https://img.shields.io/github/downloads/PREMIUMSMART-MOD/kick-android-tv-mod/total?style=flat-square&label=Release%20asset%20downloads&color=53FC18&labelColor=0B0F0C" alt="Downloads across all release assets">
+  <img src="https://img.shields.io/badge/Patcher-0.1.2-245C37?style=flat-square&labelColor=202B24" alt="Patcher 0.1.2">
+  <img src="https://img.shields.io/badge/Kick-1.13.1_(213)-245C37?style=flat-square&labelColor=202B24" alt="Kick 1.13.1 (213)">
+  <img src="https://img.shields.io/badge/Android_TV-8.0%2B-245C37?style=flat-square&labelColor=202B24" alt="Android TV 8.0+">
+  <img src="https://img.shields.io/github/downloads/PREMIUMSMART-MOD/kick-android-tv-mod/total?style=flat-square&label=Release%20asset%20downloads&color=245C37&labelColor=202B24" alt="Downloads across all release assets">
 </p>
 
 <p align="center">
