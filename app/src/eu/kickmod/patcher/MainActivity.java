@@ -25,12 +25,11 @@ public final class MainActivity extends Activity {
     private AtomicBoolean cancelled = new AtomicBoolean();
     private boolean busy;
     private volatile boolean closed;
-    private TextView status, detail, percentLabel;
     private StudioLayout layout;
-    private ProgressBar progress;
     private Button choose, downloads, cancel, install, export, downloadLink;
     private File result;
     private int activeStep;
+    private String cancelTitle = "Cancel patching?", cancelLabel = "Cancel patching";
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -40,10 +39,8 @@ public final class MainActivity extends Activity {
         makeUi();
         File previous = new File(getFilesDir(), "output/kick-mod.apk");
         if (supportedOutput(previous)) {
-            result = previous; enableOutput(); progress.setProgress(100);
-            percentLabel.setText("APK READY");
-            status.setText("Patched APK available on this TV");
-            detail.setText("Install or save the previously verified result, or choose another original APKM to patch again.");
+            result = previous; enableOutput();
+            layout.toast("Your patched APK from last time is ready in Install");
         }
         incoming(getIntent());
         try {
@@ -58,7 +55,7 @@ public final class MainActivity extends Activity {
         String message = getSharedPreferences("install", MODE_PRIVATE).getString("result", null);
         if (message != null) {
             getSharedPreferences("install", MODE_PRIVATE).edit().remove("result").apply();
-            status.setText(message);
+            layout.toast(message.contains("INSTALL_FAILED_ABORTED") ? "Installation cancelled. Nothing was changed." : message);
         }
         checkUpdates(false);
     }
@@ -67,20 +64,24 @@ public final class MainActivity extends Activity {
         layout = new StudioLayout(this, support);
         downloadLink = layout.download; choose = layout.choose; downloads = layout.downloads;
         install = layout.install; export = layout.save; cancel = layout.cancel;
-        status = layout.status; detail = layout.detail; progress = layout.progress; percentLabel = layout.percent;
         layout.select = section -> { if (!busy) showContext(section == 0 ? 0 : section == 1 ? 1 : 3); };
         downloadLink.setOnClickListener(v -> openDownload());
         choose.setOnClickListener(v -> pick()); downloads.setOnClickListener(v -> downloads());
         install.setOnClickListener(v -> install()); export.setOnClickListener(v -> export());
         layout.haveFile.setOnClickListener(v -> { showContext(1); choose.requestFocus(); });
+        layout.goPatch.setOnClickListener(v -> { showContext(1); choose.requestFocus(); });
         layout.updates.setOnClickListener(v -> openUpdates());
-        cancel.setOnClickListener(v -> { cancelled.set(true); status.setText("Cancelling after the current operation…"); cancel.setEnabled(false); });
-        setContentView(layout.root); layout.nav[0].requestFocus();
+        cancel.setOnClickListener(v -> confirmCancel());
+        setContentView(layout.root); downloadLink.requestFocus();
     }
     private void showContext(int index) { activeStep = index; layout.present(index, result); }
+    private void setInputs(boolean enabled) { Ui.enable(downloadLink, enabled); Ui.enable(choose, enabled); Ui.enable(downloads, enabled); }
+    private void setOutputs(boolean enabled) { Ui.enable(install, enabled); Ui.enable(export, enabled); }
     private void openDownload() {
-        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(support.downloadUrl))); }
-        catch (ActivityNotFoundException error) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(support.downloadUrl)));
+            layout.toast("Opening APKMirror in your browser…");
+        } catch (ActivityNotFoundException error) {
             show("A web browser is needed", "Open APKMirror on another device and select Kick Android TV " + support.version + " (" + support.versionCode + "), arm64-v8a + armeabi-v7a, 320dpi, Android 8.0+. Copy the APKM to this TV's Download folder.");
         }
     }
@@ -121,11 +122,20 @@ public final class MainActivity extends Activity {
         }
         File directory = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
         File[] files = directory.listFiles(f -> f.isFile() && f.getName().toLowerCase(Locale.ROOT).endsWith(".apkm"));
-        if (files == null || files.length == 0) { show("No APKM files found", "Place the original APKM in the TV's Download folder, or use Choose original APKM."); return; }
-        Arrays.sort(files, Comparator.comparing(File::getName));
-        String[] names = new String[files.length]; for (int i = 0; i < files.length; i++) names[i] = files[i].getName();
-        new AlertDialog.Builder(this).setTitle("Original APKM in Downloads").setItems(names, (dialog, which) -> start(Uri.fromFile(files[which])))
-            .setNegativeButton("Back", null).show();
+        if (files == null || files.length == 0) { show("No APKM files found", "Place the original APKM in the TV's Download folder, or use Choose APKM."); return; }
+        String wanted = "_" + support.version + "-" + support.versionCode + "_";
+        Arrays.sort(files, Comparator.comparing((File f) -> !f.getName().contains(wanted)).thenComparing(File::getName));
+        String[] names = new String[files.length], details = new String[files.length];
+        int[] marks = new int[files.length];
+        for (int i = 0; i < files.length; i++) {
+            names[i] = files[i].getName();
+            details[i] = String.format(Locale.ROOT, "%.1f MB · Download folder", files[i].length() / 1048576.0);
+            marks[i] = names[i].contains(wanted) ? StudioLayout.SUPPORTED
+                : names[i].matches("com\\.kick\\.mobile_[0-9.]+-[0-9]+_.*") ? StudioLayout.OTHER_VERSION : 0;
+        }
+        layout.files("Original APKM in Downloads", "Choose the file you downloaded from APKMirror.",
+            "This release patches Kick for Android TV " + support.version + " (build " + support.versionCode + ") only.",
+            names, details, marks, which -> start(Uri.fromFile(files[which])));
     }
     @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] grants) {
         super.onRequestPermissionsResult(request, permissions, grants);
@@ -135,12 +145,10 @@ public final class MainActivity extends Activity {
         if (busy) { show("Already working", "Wait for the current operation or cancel it first."); return; }
         if (!"content".equals(uri.getScheme()) && !"file".equals(uri.getScheme())) { show("Unsupported file", "Select a local APKM file."); return; }
         busy = true; result = null; cancelled = new AtomicBoolean(); final AtomicBoolean signal = cancelled;
-        downloadLink.setEnabled(false); choose.setEnabled(false); downloads.setEnabled(false); install.setEnabled(false); export.setEnabled(false);
-        cancel.setVisibility(View.VISIBLE); cancel.setEnabled(true); cancel.requestFocus();
-        status.setText("Reading selected file"); progress.setProgress(0);
-        percentLabel.setText("0%");
-        detail.setText("Your original file stays unchanged. Keep the patcher open while it works.");
-        layout.working(true);
+        cancelTitle = "Cancel patching?"; cancelLabel = "Cancel patching";
+        setInputs(false); setOutputs(false);
+        layout.working(true); layout.progress(0, null);
+        Ui.enable(cancel, true); cancel.requestFocus();
         executor.execute(() -> {
             File input = new File(getCacheDir(), "selected.apkm");
             try {
@@ -150,13 +158,10 @@ public final class MainActivity extends Activity {
                     PatchEngine.transfer(in, out, 256L * 1024 * 1024, signal);
                 }
                 long started = SystemClock.elapsedRealtime();
-                File completed = new PatchEngine(this).patch(input, (stage, percent) -> ui(() -> {
-                    status.setText(stage); progress.setProgress(percent); percentLabel.setText(percent + "%"); layout.phase(percent);
-                }), signal);
+                File completed = new PatchEngine(this).patch(input, (stage, percent) -> ui(() -> layout.progress(percent, stage)), signal);
                 ui(() -> {
-                    result = completed; finishWork(); enableOutput();
-                    status.setText("Patched and signature verified");
-                    detail.setText("Completed on this TV in " + ((SystemClock.elapsedRealtime() - started) / 1000) + " seconds. The original file is unchanged.");
+                    result = completed; layout.seconds = Math.max(1, (SystemClock.elapsedRealtime() - started) / 1000);
+                    finishWork(); enableOutput();
                     showContext(3); install.post(() -> install.requestFocus());
                 });
             } catch (Exception error) {
@@ -165,17 +170,32 @@ public final class MainActivity extends Activity {
                     finishWork();
                     File previous = new File(getFilesDir(), "output/kick-mod.apk");
                     if (supportedOutput(previous)) { result = previous; enableOutput(); }
-                    status.setText(signal.get() ? "Cancelled" : "Could not patch this file");
-                    detail.setText(signal.get() ? "No application was installed. You can choose another file." : message(error)); showContext(1); choose.post(() -> choose.requestFocus());
+                    showContext(1); layout.focusPrimary();
+                    if (signal.get()) layout.toast("Cancelled. Nothing was installed.");
+                    else layout.message(StudioLayout.ERROR, "Could not patch this file", explain(error), "Choose another file", null, null, null);
                 });
             } finally { if (input.exists() && !input.delete()) android.util.Log.w("KickPatcher", "Cannot remove temporary input"); }
         });
     }
     private void ui(Runnable action) { runOnUiThread(() -> { if (!closed) action.run(); }); }
-    private void finishWork() { busy = false; downloadLink.setEnabled(true); choose.setEnabled(true); downloads.setEnabled(true); cancel.setVisibility(View.GONE); layout.working(false); layout.nav[activeStep == 0 ? 0 : activeStep <= 2 ? 1 : 2].requestFocus(); }
-    private void enableOutput() { install.setEnabled(true); export.setEnabled(true); if(result!=null)percentLabel.setText("APK READY"); showContext(activeStep); }
+    private void finishWork() { busy = false; setInputs(true); if (result != null) setOutputs(true); layout.working(false); layout.focusPrimary(); }
+    private void enableOutput() { setOutputs(true); showContext(activeStep); }
     private String message(Exception error) { String value = error.getMessage(); return value == null ? error.getClass().getSimpleName() : value; }
-    private void show(String title, String message) { new AlertDialog.Builder(this).setTitle(title).setMessage(message).setPositiveButton("OK", null).show(); }
+    private String explain(Exception error) {
+        String value = message(error);
+        if (!value.contains("APKM") && !value.contains("original")) return value;
+        return value + " This patcher works with the original Kick for Android TV " + support.version + " (build " + support.versionCode + "). Nothing was installed.";
+    }
+    private void show(String title, String message) { layout.message(StudioLayout.INFO, title, message, "OK", null, null, null); }
+    private void fail(String title, String message) { layout.message(StudioLayout.ERROR, title, message, "OK", null, null, null); }
+    private void confirmCancel() {
+        layout.message(StudioLayout.WARN, cancelTitle, "The current operation will stop. No app has been installed and your original file stays unchanged.",
+            "Keep working", null, cancelLabel, () -> {
+                if (!busy) return;
+                cancelled.set(true); Ui.enable(cancel, false);
+                layout.toast("Cancelling after the current step…");
+            });
+    }
 
     private boolean signatureCompatible() throws Exception {
         PackageManager manager = getPackageManager();
@@ -198,28 +218,29 @@ public final class MainActivity extends Activity {
     }
     private void install() {
         if (busy) return;
-        if (result == null) { showContext(3); status.setText("Choose an original APKM first"); detail.setText("Use the Patch stage to create your app, then come back to Install."); return; }
+        if (result == null) { showContext(3); return; }
         try {
             if (!signatureCompatible()) return;
             if (!getPackageManager().canRequestPackageInstalls()) {
                 startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
-                show("Allow installation", "Allow this patcher to install apps in system settings, then select Install patched app again."); return;
+                show("Allow installation", "Allow this patcher to install apps in system settings, then select Install on this TV again."); return;
             }
-            busy = true; cancelled = new AtomicBoolean(); downloadLink.setEnabled(false); choose.setEnabled(false); downloads.setEnabled(false); install.setEnabled(false); export.setEnabled(false);
-            status.setText("Preparing system installer");
+            busy = true; cancelled = new AtomicBoolean(); cancelTitle = "Cancel installation?"; cancelLabel = "Cancel installation";
+            setInputs(false); setOutputs(false);
+            layout.toast("Preparing the system installer…");
             executor.execute(() -> {
                 try {
                     Installer.submit(this, result, "com.kick.mobile.mod", cancelled);
-                    ui(() -> { finishWork(); enableOutput(); status.setText("Waiting for system installation approval"); });
+                    ui(() -> { finishWork(); enableOutput(); layout.toast("Waiting for Android's installation dialog…"); });
                 } catch (Exception error) {
-                    ui(() -> { finishWork(); enableOutput(); show("Installation could not start", message(error)); });
+                    ui(() -> { finishWork(); enableOutput(); fail("Installation could not start", message(error)); });
                 }
             });
-        } catch (Exception error) { show("Cannot install", message(error)); }
+        } catch (Exception error) { fail("Cannot install", message(error)); }
     }
     private void export() {
         if (busy) return;
-        if (result == null) { showContext(4); status.setText("No patched APK to save yet"); detail.setText("Use the Patch stage to create a verified APK before saving it."); return; }
+        if (result == null) { showContext(4); return; }
         if (launchPicker(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/vnd.android.package-archive")
             .addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE, support.outputName()), EXPORT)) return;
         if (Build.VERSION.SDK_INT < 29) { show("File picker unavailable", "Install a document provider to save a copy. You can still install the app directly from the patcher."); return; }
@@ -232,7 +253,7 @@ public final class MainActivity extends Activity {
             Uri uri = getContentResolver().insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
             if (uri == null) throw new IOException("Cannot create the output file in Downloads.");
             saveTo(uri, true);
-        } catch (Exception error) { show("Could not save APK", message(error)); }
+        } catch (Exception error) { fail("Could not save APK", message(error)); }
     }
     @Override protected void onActivityResult(int request, int response, Intent data) {
         super.onActivityResult(request, response, data);
@@ -242,11 +263,10 @@ public final class MainActivity extends Activity {
     }
     private void saveTo(Uri uri, boolean publishDownload) {
             File source = result;
-            busy = true; cancelled = new AtomicBoolean();
-            downloadLink.setEnabled(false); choose.setEnabled(false); downloads.setEnabled(false);
-            install.setEnabled(false); export.setEnabled(false); status.setText("Saving patched APK");
+            busy = true; cancelled = new AtomicBoolean(); cancelTitle = "Stop saving?"; cancelLabel = "Stop saving";
+            setInputs(false); setOutputs(false);
             layout.saving();
-            cancel.setVisibility(View.VISIBLE); cancel.setEnabled(true); cancel.requestFocus();
+            Ui.enable(cancel, true); cancel.requestFocus();
             executor.execute(() -> {
                 try {
                     try (InputStream in = new FileInputStream(source); OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
@@ -257,17 +277,17 @@ public final class MainActivity extends Activity {
                         ContentValues values = new ContentValues(); values.put(android.provider.MediaStore.Downloads.IS_PENDING, 0);
                         getContentResolver().update(uri, values, null, null);
                     }
-                    ui(() -> { finishWork(); enableOutput(); status.setText("Patched APK saved"); detail.setText(publishDownload ? "Saved to Download / KickPatcher on this TV." : "Saved to the destination you selected."); });
+                    ui(() -> { finishWork(); enableOutput(); layout.toast(publishDownload ? "Saved to Download / KickPatcher" : "Saved to the destination you selected"); });
                 } catch (Exception error) {
                     if (publishDownload) try { getContentResolver().delete(uri, null, null); } catch (RuntimeException cleanup) { android.util.Log.w("KickPatcher", "Cannot remove incomplete export", cleanup); }
-                    ui(() -> { finishWork(); enableOutput(); show("Could not save APK", message(error)); });
+                    ui(() -> { finishWork(); enableOutput(); fail("Could not save APK", message(error)); });
                 }
             });
     }
     @Override public void onBackPressed() {
-        if (busy) new AlertDialog.Builder(this).setTitle("Cancel operation?").setMessage("The current operation will be cancelled. No app has been installed.")
-            .setPositiveButton("Cancel operation", (dialog, which) -> cancelled.set(true)).setNegativeButton("Keep working", null).show();
-        else if (activeStep > 0) { int section = activeStep <= 2 ? 0 : 1; showContext(section == 0 ? 0 : 1); layout.nav[section].requestFocus(); }
+        if (layout.dismiss()) return;
+        if (busy) confirmCancel();
+        else if (activeStep > 0) { showContext(activeStep <= 2 ? 0 : 1); layout.focusPrimary(); }
         else super.onBackPressed();
     }
     private boolean supportedOutput(File apk) {
@@ -285,8 +305,9 @@ public final class MainActivity extends Activity {
     private void setAvailableUpdate(UpdateClient.Candidate candidate) throws Exception {
         long current = UpdateClient.code(getPackageManager().getPackageInfo(getPackageName(), 0));
         availableUpdate = candidate.code > current ? candidate : null;
-        layout.updates.setText(availableUpdate == null ? "Updates" : "Update ready");
+        showUpdateState();
     }
+    private void showUpdateState() { layout.updateState(availableUpdate == null ? "Updates" : "Update ready", availableUpdate != null); }
 
     private void openUpdates() {
         if (busy) return;
@@ -295,21 +316,20 @@ public final class MainActivity extends Activity {
         }
         if (availableUpdate == null) { checkUpdates(true); return; }
         UpdateClient.Candidate candidate = availableUpdate;
-        new AlertDialog.Builder(this).setTitle("Patcher " + candidate.version + " is available")
-            .setMessage("Includes a tested profile for Kick Android TV " + candidate.kickVersion + ". Download and verify the update on this TV, then approve Android's installation dialog. Your output signing key and patcher data are kept. New Kick versions need a tested profile before they can be patched.")
-            .setPositiveButton("Download update", (dialog, which) -> installUpdate(candidate))
-            .setNegativeButton("Later", null).show();
+        layout.message(StudioLayout.GOOD, "Patcher " + candidate.version + " is available",
+            "It adds a tested profile for Kick Android TV " + candidate.kickVersion + ". The update is downloaded and verified on this TV, then Android asks for your approval. Your signing key and patcher data are kept.",
+            "Download update", () -> installUpdate(candidate), "Later", null);
     }
 
     private void checkUpdates(boolean manual) {
         if (closed || busy || getPackageName().endsWith(".debug")) return;
-        if (checkingUpdate) { if (manual) Toast.makeText(this, "Checking for updates…", Toast.LENGTH_SHORT).show(); return; }
+        if (checkingUpdate) { if (manual) layout.toast("Checking for updates…"); return; }
         SharedPreferences prefs = getSharedPreferences("updates", MODE_PRIVATE);
         long now = System.currentTimeMillis(), last = prefs.getLong("checked", 0);
         long interval = prefs.getBoolean("ok", false) ? 6 * 60 * 60 * 1000L : 15 * 60 * 1000L;
         if (!manual && now >= last && now - last < interval) return;
         checkingUpdate = true;
-        if (manual) layout.updates.setText("Checking…");
+        if (manual) layout.updateState("Checking…", false);
         updateExecutor.execute(() -> {
             try {
                 UpdateClient.Candidate candidate = UpdateClient.check(stopCheck);
@@ -323,7 +343,7 @@ public final class MainActivity extends Activity {
                         setAvailableUpdate(candidate);
                         if (manual && !busy) {
                             if (availableUpdate != null) openUpdates();
-                            else show("Your patcher is up to date", "Installed patcher supports Kick Android TV " + support.version + ". Checks run automatically every six hours while opening or resuming the app. A newer Kick needs a tested patcher release first.");
+                            else show("Your patcher is up to date", "This patcher supports Kick Android TV " + support.version + ". Checks run automatically every six hours while opening or resuming the app. A newer Kick needs a tested patcher release first.");
                         }
                     } catch (Exception error) { android.util.Log.w("KickPatcher", "Cannot compare update versions", error); }
                 });
@@ -331,8 +351,8 @@ public final class MainActivity extends Activity {
                 prefs.edit().putLong("checked", System.currentTimeMillis()).putBoolean("ok", false).apply();
                 ui(() -> {
                     checkingUpdate = false;
-                    layout.updates.setText(availableUpdate == null ? "Updates" : "Update ready");
-                    if (manual && !busy) show("Could not check for updates", "Patching still works offline with the bundled profile. Try again later.\n\n" + message(error));
+                    showUpdateState();
+                    if (manual && !busy) fail("Could not check for updates", "Patching still works offline with the bundled profile. Try again later.\n\n" + message(error));
                 });
             }
         });
@@ -344,33 +364,33 @@ public final class MainActivity extends Activity {
             startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
             show("Allow patcher updates", "Allow this patcher as an installation source, then select Download update again."); return;
         }
-        busy = true; cancelled = new AtomicBoolean();
+        busy = true; cancelled = new AtomicBoolean(); cancelTitle = "Cancel the update?"; cancelLabel = "Cancel update";
         final AtomicBoolean signal = cancelled;
-        downloadLink.setEnabled(false); choose.setEnabled(false); downloads.setEnabled(false);
-        install.setEnabled(false); export.setEnabled(false);
-        showContext(1); layout.updating();
-        cancel.setVisibility(View.VISIBLE); cancel.setEnabled(true); cancel.requestFocus();
-        progress.setProgress(0); status.setText("Downloading patcher " + candidate.version);
-        detail.setText("Kick " + candidate.kickVersion + " support. The APK checksum and publisher signature will be verified.");
+        setInputs(false); setOutputs(false);
+        layout.updating(candidate.version);
+        Ui.enable(cancel, true); cancel.requestFocus();
         updateExecutor.execute(() -> {
             File apk = null;
             try {
-                apk = UpdateClient.download(this, candidate, value -> ui(() -> {
-                    progress.setProgress(value); percentLabel.setText(value + "%");
-                    if (value >= 94) status.setText("Verifying patcher update signature");
-                }), signal);
+                apk = UpdateClient.download(this, candidate, value -> ui(() ->
+                    layout.progress(value, value >= 94 ? "Verifying the update signature on this TV." : null)), signal);
                 Delta.check(signal);
                 Installer.submit(this, apk, getPackageName(), signal);
-                ui(() -> { finishWork(); enableOutput(); status.setText("Approve the patcher update in Android's dialog"); });
+                ui(() -> { finishWork(); enableOutput(); layout.toast("Approve the patcher update in Android's dialog"); });
             } catch (Exception error) {
                 android.util.Log.w("KickPatcher", "Patcher update failed", error);
-                ui(() -> { finishWork(); enableOutput(); status.setText(signal.get() ? "Update cancelled" : "Could not update the patcher"); detail.setText(message(error)); });
+                ui(() -> {
+                    finishWork(); enableOutput();
+                    if (signal.get()) layout.toast("Update cancelled");
+                    else fail("Could not update the patcher", message(error));
+                });
             } finally { if (apk != null && apk.exists() && !apk.delete()) android.util.Log.w("KickPatcher", "Cannot remove downloaded update."); }
         });
     }
 
     @Override protected void onDestroy() {
         closed = true; cancelled.set(true); stopCheck.set(true);
+        if (layout != null) layout.close();
         executor.shutdownNow(); updateExecutor.shutdownNow(); super.onDestroy();
     }
 }
