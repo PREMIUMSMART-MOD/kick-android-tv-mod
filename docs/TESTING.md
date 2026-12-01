@@ -1,5 +1,9 @@
 # Validation — Android TV patcher
 
+## Patcher 0.1.2 with Kick 1.13.1 (213)
+
+On 1 December 2026 the DEBUG patcher reconstructed and signed the mod in 23.9 seconds on the Canal+ Android 10 box. All 954 unsigned entries of the retrieved APK matched the tested mod byte for byte. Desktop apksigner verified the v2 signature. The redesigned interface opened on the physical display, showed the correct version and responded to the remote action **I have the file** by opening **Patch**. The production patcher matched the installed 0.1.1 signing certificate.
+
 ## Patcher 0.1.1 with Kick 1.12.0 (211)
 
 On 22 November 2026 the DEBUG patcher reconstructed, signed and verified the APK on a physical Canal+ Skyworth Android 10 box in 27.1 seconds. The instrumented test returned success. An independent comparison of the APK retrieved from the box confirmed all 926 unsigned entries matched the tested mod byte for byte, and desktop apksigner verified its v2 signature. The release patcher certificate matched the installed 0.1.0 release. This run exercised local patching and signing while preserving the existing Kick installation.

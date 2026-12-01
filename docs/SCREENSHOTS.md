@@ -1,8 +1,8 @@
 # Screenshot provenance
 
-The gallery shows the patcher 0.1.0 and Kick Android TV 1.11.0 (210) as captured in November 2026. See the README for current version support.
+The gallery shows patcher 0.1.2 with the Kick 1.13.1 profile. The separate player and settings images were captured with Kick Android TV 1.11.0 (210).
 
-- **patcher.png:** release patcher, captured on 18 November 2026 from physical display 0 of the Canal+ Skyworth Android 10 box through a passive scrcpy 5.0.1 recording. The remote remained available. This is a UI capture, not proof of installation.
+- **patcher.png:** unedited 1920×1080 capture from the physical Canal+ Skyworth Android 10 box on 1 December 2026. The DEBUG patcher shows the Original step after successfully creating a 1.13.1 mod APK.
 - **settings.png:** real English-language Kick DEBUG preferences, captured on 17 November 2026 from physical display 0 of the same box. The account sidebar was cropped out. Pools and Just Sleeping are off, ASMR and the audio compressor are on, and the selected target is 3 seconds. These are captured preferences, not asserted defaults.
 - **player.png:** real Kick DEBUG player captured on 17 November 2026 on the same box through an earlier scrcpy virtual-display recording. The scene and control strip are separate crops of one frame. The measured live offset is 4.83 seconds, separate from the configured target. Stream titles and creator overlays retain their original language. No in-app text, switch state or numeric reading was translated or retouched.
 - **banner.png:** project artwork, not a screenshot. Icon and launcher-banner SVGs in artwork/ are artwork as well.

@@ -4,7 +4,7 @@
 
 Kick Android TV MOD Patcher adds live latency controls, automatic raid navigation and an audio compressor to the original Kick app. Choose the supported Kick APKM on your TV, then use your remote to patch, sign and install your own copy.
 
-**Patcher 0.1.1 supports Kick Android TV 1.12.0 (build 211).**
+**Patcher 0.1.2 supports Kick Android TV 1.13.1 (build 213).**
 
 [Download the patcher APK](https://github.com/PREMIUMSMART-MOD/kick-android-tv-mod/releases/latest/download/Kick-Android-TV-Patcher.apk) · [Release notes](https://github.com/PREMIUMSMART-MOD/kick-android-tv-mod/releases/latest)
 
@@ -16,9 +16,9 @@ The patcher does not include or download Kick APKs. Patching runs locally; openi
 
 ## Supported input
 
-- Kick: Live Streaming **for Android TV**, **1.12.0 (211)**.
+- Kick: Live Streaming **for Android TV**, **1.13.1 (213)**.
 - **arm64-v8a + armeabi-v7a**, **320dpi**, **Android 8.0+** variant.
-- [Open the exact APKMirror variant](https://www.apkmirror.com/apk/kick-live-streaming/kick-live-streaming-android-tv/kick-live-streaming-android-tv-1-12-0-release/kick-live-streaming-android-tv-1-12-0-android-apk-download/).
+- [Open the exact APKMirror variant](https://www.apkmirror.com/apk/kick-live-streaming/kick-live-streaming-android-tv/kick-live-streaming-android-tv-1-13-1-release/kick-live-streaming-android-tv-1-13-1-android-apk-download/).
 - Base APK and three configuration splits in an `.apkm` file. Each module is verified against its SHA-256 hash before patching. Other versions and variants are rejected.
 
 The **Get original APKM** button opens this version's page. Download the APKM, return to the patcher and select it. Download links and any browser checks are handled by APKMirror; the patcher does not automate them.
@@ -26,14 +26,14 @@ The **Get original APKM** button opens this version's page. Download the APKM, r
 ## Using the TV app
 
 1. Install the patcher APK on your TV.
-2. In **Get APKM**, select **Get original APKM**, or bring the supported original file to the TV yourself.
+2. In **Original**, select **Get original APKM**. If the file is already on your TV, select **I have the file**.
 3. In **Patch**, select **Choose APKM** or **Open Downloads**. Allow read access if requested. Empty system document stubs on Android TV are detected and skipped.
 4. Wait for original-file verification, patching, signing and result verification. You can cancel before installation.
 5. In **Install**, select **Install on this TV**, allow the patcher as an installation source if requested, and approve Android's installation dialog. **Save a copy** exports through a document provider, or saves to `Download/KickPatcher` on Android 10+ TVs without one.
 
 On TVs without a document picker, you can use an installed file manager's Open/Share action. Direct Download-folder input access is an Android 10 fallback; Android 11+ input requires a document provider or a URI supplied by a file manager. Output export uses MediaStore when a document picker is unavailable. No root or computer is required for the end-user flow.
 
-## Modifications in the 1.12.0 profile
+## Modifications in the 1.13.1 profile
 
 - Target live latency: 3, 5 or 8 seconds in Preferences; measured live offset in the player. Actual stream latency depends on the source and connection.
 - Automatic raid navigation through the app's realtime connection.
@@ -88,7 +88,7 @@ The build uses JDK 11+, Android SDK 35 and build-tools 35.0.0. Override local pa
 
 ## Preview
 
-![The native patcher on a Canal+ Android TV box](docs/images/patcher.png)
+![Patcher 0.1.2 on a Canal+ Android TV box showing the Original step for Kick 1.13.1](docs/images/patcher.png)
 
 ![English preferences in the resulting app](docs/images/settings.png)
 

@@ -1,54 +1,54 @@
 {
   "format": 1,
-  "version": "1.12.0",
-  "versionCode": 211,
+  "version": "1.13.1",
+  "versionCode": 213,
   "package": "com.kick.mobile.mod",
   "modules": [
     {
       "name": "base.apk",
-      "sha256": "5fce2cbbc0df70052ac3ea6ee0a1739d3331dcaf740642331fe699f2cf472d38",
-      "size": 19987896
-    },
-    {
-      "name": "split_config.armeabi_v7a.apk",
-      "sha256": "b2cb3fab68157210e0b83f80306c57279c5be24007c46eefbb2d7cc1cc369d8e",
-      "size": 1385001
+      "sha256": "341d16f88f1e410825baaa2d23b64ba6b27ebb5f2b976272a8471ceb300ce9a1",
+      "size": 20215429
     },
     {
       "name": "split_config.arm64_v8a.apk",
-      "sha256": "6fc63df9ffc47750663d563773fe59fdf9bb1a3f206c636dcc141937e72ab878",
+      "sha256": "c7f15988ee0aa6e8d91c2b052757a91b5d32f9ae74adf9a1b77d4d012ce1f0bd",
       "size": 1790495
     },
     {
+      "name": "split_config.armeabi_v7a.apk",
+      "sha256": "56f23941b3028451eaa59085f17064af8fa18200c5556ca9ddb8aa1fd1cd726c",
+      "size": 1385001
+    },
+    {
       "name": "split_config.xhdpi.apk",
-      "sha256": "67fde5f469fdbb4760fe9a79d3c9e10e5c9c08aad92435cdf532cc01c1735edb",
+      "sha256": "8736f3cac59ae9ab0aec24f5d824a970085bb7392eabf5dda204daa753811b9a",
       "size": 94310
     }
   ],
   "entries": [
     {
       "name": "AndroidManifest.xml",
-      "sha256": "525f57223807dd2d29c0e67237c022ac1eb9c5e31905f83b46cef7583e77828a",
+      "sha256": "424456f5e35d0590571773b9db3187e87d4e8b4ce9c367da515f4c86cc79ea2c",
       "size": 23636,
       "stored": false,
       "mode": "delta",
       "module": "base.apk",
       "source": "AndroidManifest.xml",
       "asset": "delta-0000.kdp.gz",
-      "sourceSha256": "f3b36005c8b177bd6d91d09d6055c372517757d9224f4787fefc6fa0a1667b27",
-      "patchSha256": "ca3e9f1aa7f21dab34e4d0c6d83bcb63870a9a80e94abd2d3d3d1c32763023b4"
+      "sourceSha256": "1954f9fd7c598305516636fed54beedc1c2b7e05fb3dc8e3ac0fc1c7d1608c52",
+      "patchSha256": "9203f26fd6ba77793870fb9a2192657fac91997430bd49fa3300dc77db9e4bce"
     },
     {
       "name": "resources.arsc",
-      "sha256": "f4f410f33ae8885b4fe1ac68d8d9fb27449b6de612f243f8fd2cd21e3dcc2e5c",
-      "size": 1237044,
+      "sha256": "e0c7d1990f10d09956c2f4c22b2d62a018ad902bbf8e9913ca60fe25a718d8ee",
+      "size": 1285560,
       "stored": true,
       "mode": "delta",
       "module": "base.apk",
       "source": "resources.arsc",
       "asset": "delta-0001.kdp.gz",
-      "sourceSha256": "9a74e849b1ae99a92d5b6d1407aa49307bc807ab5d8d2371bfa25fdb257cc848",
-      "patchSha256": "f9663e327b6dbe19a6564e80cbb6f3a74dd9806075bae625f788fc643f6f25fe"
+      "sourceSha256": "606ae2cd5cda52ceb1fa368d878c38e67fb67a0ef575f3ea29c2b1132146af77",
+      "patchSha256": "e290285bb34a5430e4cd930dd33d0b062f401cb24383dd086aae044effe62e1d"
     },
     {
       "name": "META-INF/androidx.activity_activity-compose.version",
@@ -1177,7 +1177,7 @@
     },
     {
       "name": "META-INF/version-control-info.textproto",
-      "sha256": "e58a88df9c125edb90ced951747bd2c7132a83e40097d265d8f01463aa349cbc",
+      "sha256": "05426742634aab3ffb5bfb54c8ba7bf5f01d67a75c0c904ecd6b5048132079a9",
       "size": 120,
       "stored": false,
       "mode": "copy",
@@ -1356,109 +1356,109 @@
       "source": "META-INF/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/verification.properties"
     },
     {
-      "name": "META-INF/services/ib4",
-      "sha256": "9c661d33a813b27f6db1c736ec717e5fc5a5d7dfef1bfa2a57c3594f8eee4ff9",
-      "size": 4,
-      "stored": true,
-      "mode": "copy",
-      "module": "base.apk",
-      "source": "META-INF/services/ib4"
-    },
-    {
-      "name": "META-INF/services/iq3",
+      "name": "META-INF/services/au3",
       "sha256": "0b1f4214d145a86b2404222b4e9c0146483149d1d47b03baaa4c1420b9af82a3",
       "size": 51,
       "stored": false,
       "mode": "copy",
       "module": "base.apk",
-      "source": "META-INF/services/iq3"
+      "source": "META-INF/services/au3"
     },
     {
-      "name": "META-INF/services/mk1",
-      "sha256": "1720bf6afe76230866fe4921c2444b0e51faf86666c610b9d14138eb7fd0d25c",
-      "size": 3,
-      "stored": true,
-      "mode": "copy",
-      "module": "base.apk",
-      "source": "META-INF/services/mk1"
-    },
-    {
-      "name": "META-INF/services/mw7",
-      "sha256": "4cdc45e87e23663b8bf7a625f4272a2b62a59945a5468699168ea1a96a73bcb7",
-      "size": 4,
-      "stored": true,
-      "mode": "copy",
-      "module": "base.apk",
-      "source": "META-INF/services/mw7"
-    },
-    {
-      "name": "META-INF/services/q86",
-      "sha256": "ab4a8dd8df5790e5e7d158b8546a318fe89abc08cb51a320cdf61da23b6461ff",
-      "size": 4,
-      "stored": true,
-      "mode": "copy",
-      "module": "base.apk",
-      "source": "META-INF/services/q86"
-    },
-    {
-      "name": "META-INF/services/qg0",
-      "sha256": "38b1c65d68b233028bffb99ed9e07954ac869b59622c18d6aa29ca558372184c",
-      "size": 4,
-      "stored": true,
-      "mode": "copy",
-      "module": "base.apk",
-      "source": "META-INF/services/qg0"
-    },
-    {
-      "name": "META-INF/services/qs2",
-      "sha256": "353da157e1b1d06d4d0971c86de4183e3bd6925b9006a16c47689f9b7db223e3",
+      "name": "META-INF/services/aw2",
+      "sha256": "ed92761a5e76463d12859e48271e5531b2a274a9c1144ead85cddd2359d170b7",
       "size": 12,
       "stored": true,
       "mode": "copy",
       "module": "base.apk",
-      "source": "META-INF/services/qs2"
+      "source": "META-INF/services/aw2"
     },
     {
-      "name": "META-INF/services/wo5",
-      "sha256": "10cf6ea5d2f774982ce3f72a79fcf82cd24d48c7056a7ed2b93c9890f395f80f",
+      "name": "META-INF/services/eg6",
+      "sha256": "e4794d330a74f1344dca45965ce91eee8ee8948d60e37a38f170896d016661d6",
       "size": 4,
       "stored": true,
       "mode": "copy",
       "module": "base.apk",
-      "source": "META-INF/services/wo5"
+      "source": "META-INF/services/eg6"
     },
     {
-      "name": "META-INF/services/zi",
-      "sha256": "6abcadfb63c0b8a9eebd9c737d8ec4b481de0f89d900a0998f53cf4235b20426",
+      "name": "META-INF/services/jm1",
+      "sha256": "28a030f4a7db84c786596df2b5574167058ec1572ddcbd4fc44d5c3dfa8061a9",
       "size": 3,
       "stored": true,
       "mode": "copy",
       "module": "base.apk",
-      "source": "META-INF/services/zi"
+      "source": "META-INF/services/jm1"
+    },
+    {
+      "name": "META-INF/services/lj",
+      "sha256": "9bb7209e632bf714a5a801342b81e8806b86a4732e69e9abe3d2ee94687bfad3",
+      "size": 3,
+      "stored": true,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "META-INF/services/lj"
+    },
+    {
+      "name": "META-INF/services/mf4",
+      "sha256": "3e445926d1317c3ad89116ed124ce79026fb4e7ba6cc9824b311c1bca8c1f457",
+      "size": 4,
+      "stored": true,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "META-INF/services/mf4"
+    },
+    {
+      "name": "META-INF/services/oh0",
+      "sha256": "4d1e371c50ba0399d25783a9ccf3203d34cbe9d713c5133c2852d6d6a9c0ff90",
+      "size": 4,
+      "stored": true,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "META-INF/services/oh0"
+    },
+    {
+      "name": "META-INF/services/sv5",
+      "sha256": "b83f77e43f3f8f6abce164bd2bbff4dfbd7ca1ef56fa350e7bb79e074872df25",
+      "size": 4,
+      "stored": true,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "META-INF/services/sv5"
+    },
+    {
+      "name": "META-INF/services/u58",
+      "sha256": "ba82d807be2b7b273bbf9ec3c860c5dbdfb3df3886941f69ca6059f88cf7512f",
+      "size": 4,
+      "stored": true,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "META-INF/services/u58"
     },
     {
       "name": "classes.dex",
-      "sha256": "8a3699629377e7bb61ad40726dbc406a01893d01f3e357139de6d8b180e62e20",
-      "size": 14102260,
+      "sha256": "58c1036d4036fc08861782dc437ee62805a80fda2c046bd2e9b924d462477656",
+      "size": 14444736,
       "stored": false,
       "mode": "delta",
       "module": "base.apk",
       "source": "classes.dex",
       "asset": "delta-0156.kdp.gz",
-      "sourceSha256": "964a4ea05330ede099671bc716d39f13c61cc8792b8aabc094e2ffa8f9471a70",
-      "patchSha256": "e35b203898c1e1a48cb5ddfbd9f42e5779a8e53d84a843964da0de7090ba8231"
+      "sourceSha256": "91f81e51f089666bd5c8882f88355b1df264e21f8d923a487e78052cfc02003f",
+      "patchSha256": "a3048faee95b704765be38e2a73c48d1101cc0e747f566615dc57c1743c92e3d"
     },
     {
       "name": "classes2.dex",
-      "sha256": "00940e6eb5526c12d58c67fd4e176b326db08cc98e0f59773195b2f51df56158",
-      "size": 1800956,
+      "sha256": "dbbe71f76f10622c1a4cccaaeb2a54b771eccf374c30bd106304d94c1a344b09",
+      "size": 1901308,
       "stored": false,
       "mode": "delta",
       "module": "base.apk",
       "source": "classes2.dex",
       "asset": "delta-0157.kdp.gz",
-      "sourceSha256": "cf924e0503dce79702a8160cd3a5c08d8ccc47de8a5808ce6d337c5c4abb79aa",
-      "patchSha256": "e6bed4f13089b979546ad6a3246daf1f8c87f0f5b01b609ca737bfa331fdc033"
+      "sourceSha256": "0d97e787b0512cad561bba1606d0c59547884087ccc3a92929258cf2e0c905b1",
+      "patchSha256": "71386c448253df35f27835b0a9e15ba6cbc45f33a1adc06ca17b43498e208821"
     },
     {
       "name": "classes3.dex",
@@ -3001,7 +3001,7 @@
     },
     {
       "name": "res/drawable/$avd_hide_password__0.xml",
-      "sha256": "52112304d969ea8077ed962a7c4af3ae0b43945a4c7dc5082cfe7432e2a26ff9",
+      "sha256": "8f215e212831aaf26f447f3f7ae0d3fb61b8c6ed7123a4e4ff7759756b29074d",
       "size": 1176,
       "stored": false,
       "mode": "copy",
@@ -3010,7 +3010,7 @@
     },
     {
       "name": "res/drawable/$avd_hide_password__1.xml",
-      "sha256": "971e109b86373a119389f3dd6e788008f0b5ef0a848cd33cdae96caa5fdcd61d",
+      "sha256": "65f13d09aa3f4dac62c50cb07c07047029d8a89b7fe09986f692c2f3890fa155",
       "size": 592,
       "stored": false,
       "mode": "copy",
@@ -3028,7 +3028,7 @@
     },
     {
       "name": "res/drawable/$avd_show_password__0.xml",
-      "sha256": "22a995d2b31b3a518ecaba58d00f9dea18aad3242ac69d6ee9f57d5b4462ff73",
+      "sha256": "ce8e8deae56473df649f3e5714558ff27c9f0ad3c40e1d8c377afe1a3a69b5d6",
       "size": 1136,
       "stored": false,
       "mode": "copy",
@@ -3037,7 +3037,7 @@
     },
     {
       "name": "res/drawable/$avd_show_password__1.xml",
-      "sha256": "dac05ffd94f2e9b6002ee15a5388c4334e6ddbd75c89ecec0db0e7a0c2ab8709",
+      "sha256": "326ee56ebad1ea285ae6f7887db1de6a0a85f9bd0ee8ce8ac0218a7bf420a0a1",
       "size": 592,
       "stored": false,
       "mode": "copy",
@@ -4162,7 +4162,7 @@
     },
     {
       "name": "res/drawable/design_ic_visibility.xml",
-      "sha256": "22e75bfa8997989a6ee7fe451572b9a9920d04fb15983043e0967d85b65e9903",
+      "sha256": "471669c4124fd8614262a6c6490945b62fd000d0c4b06700d2469f4f82b2633e",
       "size": 540,
       "stored": false,
       "mode": "copy",
@@ -4548,6 +4548,258 @@
       "source": "res/drawable/ic_follow.xml"
     },
     {
+      "name": "res/drawable/ic_gift_badge_1.xml",
+      "sha256": "a83547172814fc56b44c651e5d930d7b7cead35943566aacf3fe16e148024e88",
+      "size": 896,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_1.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_10.xml",
+      "sha256": "620c9a2d166584583b30131ae74c69d14cda91cf2dbef286b179f8a8d2d59fc7",
+      "size": 904,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_10.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_100.xml",
+      "sha256": "5770d03cd1e67e852b1eb8561e01c03df9b83c78ce45913e25fb66fe02943b85",
+      "size": 720,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_100.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_1000.xml",
+      "sha256": "190ce7c94359cacca50b0eb868f2dbbbe6ed11c3434399f4a53f0fc635b75a80",
+      "size": 1752,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_1000.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_150.xml",
+      "sha256": "365f184cf4eb086fbe409d4070ba42ec6950d5e43db7dbd9baf23b1835fd022b",
+      "size": 720,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_150.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_200.xml",
+      "sha256": "e7b6e1225f86b061fb5ccd161e22578754d4b8c14a8cde292eda0edd711fc209",
+      "size": 720,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_200.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_2000.xml",
+      "sha256": "c62c2d7f949b5d2610713ed74a790c5ece090cf70a3eb0a30b198cb883170602",
+      "size": 1752,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_2000.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_25.xml",
+      "sha256": "6db5103df286b8c677ec2e5ac0235bafae41f94d3d3d4ea8f8dcb88d947bb969",
+      "size": 888,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_25.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_250.xml",
+      "sha256": "cbfa6031a4ee7834698e4a1f41d838012aeb1a28f0eec5412da4081754972fb3",
+      "size": 720,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_250.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_300.xml",
+      "sha256": "a075c76bf0b5b54e6d796865934b1c708d6495d90dc407804d9c6e0f575578b0",
+      "size": 720,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_300.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_3000.xml",
+      "sha256": "abd32f7e437459341883d15e63fe98eb409165790ab30d4278b012d002d77ea7",
+      "size": 1752,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_3000.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_350.xml",
+      "sha256": "3022b90cf05894a8f3339e3ad75489b25a977b6e7d725e9e8efc4ff733bd5666",
+      "size": 720,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_350.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_400.xml",
+      "sha256": "5f60bba532ccee992710567eda11fecf2414ad5bad0e0cf2b12444a2115a6a73",
+      "size": 720,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_400.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_4000.xml",
+      "sha256": "a779b7961987e3e970763c7b09c709318e31f9730665458b2342f2537187e031",
+      "size": 1752,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_4000.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_450.xml",
+      "sha256": "44cdd033d7ee7b70cb0a15d8081d3ec043ee7838c2fa483875c6238572f876cd",
+      "size": 720,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_450.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_5.xml",
+      "sha256": "5a6e2dd1416bbf33dc3d0a636fe5e2873cd4f29cc655629f03eb3b105b27eb37",
+      "size": 896,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_5.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_50.xml",
+      "sha256": "9a1047f1615b69c94b1d0ff56f5d9640b660a9c6ebb40c890793b3b9d1e34f58",
+      "size": 912,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_50.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_500.xml",
+      "sha256": "7d1f69fd6e13cb623547dc8982da9f6513b4a1935c82954b43a8889779d96cfc",
+      "size": 872,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_500.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_5000.xml",
+      "sha256": "8ba08e72f8d3e3d15687196c33971bf95178094a589a0275a4bfb5e478791f2e",
+      "size": 1764,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_5000.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_550.xml",
+      "sha256": "f66c4033d46ae16b0256436231b677cc82e9828b0a9cf8f9e561b1acc5ae8a8b",
+      "size": 872,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_550.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_600.xml",
+      "sha256": "b1d19a099810748c77284ea282492ae04b22ae0ec829df4f5c6eee3c7a408ff6",
+      "size": 872,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_600.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_650.xml",
+      "sha256": "5f9b2832e23648ed0b15188d0241a50fef95cb96d3c1733190e36aa62341b179",
+      "size": 872,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_650.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_700.xml",
+      "sha256": "bb89e2b1603be13deaef138c9993f84eed75f5fca2904bca6fd202d527544311",
+      "size": 872,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_700.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_750.xml",
+      "sha256": "0a5e41b20aff049e7d30aa1432465e7a575cd9c2ab22743b668094d7a2caacf9",
+      "size": 1088,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_750.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_800.xml",
+      "sha256": "0496068c0499e9ab2b9d4b3a5d9ef111b761af1ef56e544aef847a62a30740c4",
+      "size": 1088,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_800.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_850.xml",
+      "sha256": "19a73cc6161a9933039288928e417ce4d6b6629180bf967f1b7b5c997b82e463",
+      "size": 1088,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_850.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_900.xml",
+      "sha256": "38b385917086cd3b618c1df3ded467445bd64f222344a7072f35375e5eebc910",
+      "size": 1088,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_900.xml"
+    },
+    {
+      "name": "res/drawable/ic_gift_badge_950.xml",
+      "sha256": "ed3a3dab0c7c320e3fb6909b053e4826fdd8e615da51fe24f6fd09359455839a",
+      "size": 1088,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_gift_badge_950.xml"
+    },
+    {
       "name": "res/drawable/ic_gift_sub.xml",
       "sha256": "8ab1c0db9ebe65bf64c6642ba93ab045ab7881d154792885e35bc6e962712688",
       "size": 1092,
@@ -4573,15 +4825,6 @@
       "mode": "copy",
       "module": "base.apk",
       "source": "res/drawable/ic_google.xml"
-    },
-    {
-      "name": "res/drawable/ic_hd.xml",
-      "sha256": "dba3e94d5a330f2da421ed6f8e752e10d6916869b97869d6b783eaca71a668f8",
-      "size": 1136,
-      "stored": false,
-      "mode": "copy",
-      "module": "base.apk",
-      "source": "res/drawable/ic_hd.xml"
     },
     {
       "name": "res/drawable/ic_information.xml",
@@ -4654,6 +4897,15 @@
       "mode": "copy",
       "module": "base.apk",
       "source": "res/drawable/ic_leaderboard.xml"
+    },
+    {
+      "name": "res/drawable/ic_leaderboard_crown.xml",
+      "sha256": "2dd5d62ec499d0643457d1bae8624ff9de9d91681b7fcc8109b870d4ac26183f",
+      "size": 1504,
+      "stored": false,
+      "mode": "copy",
+      "module": "base.apk",
+      "source": "res/drawable/ic_leaderboard_crown.xml"
     },
     {
       "name": "res/drawable/ic_leaderboard_gift_blue.xml",
@@ -5233,7 +5485,7 @@
     },
     {
       "name": "res/drawable/mtrl_dropdown_arrow.xml",
-      "sha256": "321a2500514d55a484335572cdf7eb09f562b84867966b12d384c12e56fb6998",
+      "sha256": "a684b2bc1185eb8096a758427b3ee9eead05fbc34c8f8e90e96580dd7a6db6fc",
       "size": 464,
       "stored": false,
       "mode": "copy",
@@ -5314,7 +5566,7 @@
     },
     {
       "name": "res/drawable/notification_bg.xml",
-      "sha256": "ae82dd25cf029e62c550c0b0c8fd92ff1474180bfd323c1e6e660bc2f58f0b4e",
+      "sha256": "1a1ccfecf8875b3ef3dfb9ba61ea18ad4ad82a0772506c3ff1767b1500895f55",
       "size": 532,
       "stored": false,
       "mode": "copy",
@@ -5323,7 +5575,7 @@
     },
     {
       "name": "res/drawable/notification_bg_low.xml",
-      "sha256": "1b6d9a0faf861287164adbf4c12c5c7fb201e653c35ce30b128f5829c1326350",
+      "sha256": "bf7fbfcb357b73f1d31992cc27d9e919cfdb0bf94b26dadca0b4953e3ad3e0bc",
       "size": 532,
       "stored": false,
       "mode": "copy",
@@ -5341,7 +5593,7 @@
     },
     {
       "name": "res/drawable/notification_tile_bg.xml",
-      "sha256": "8a07ba3656c50296ad020fea3cc33c0009db110b7758511602138aff72654ade",
+      "sha256": "63d3f7de982d00f452b4218a813a628162998cb03195fe8c8b391ada74067d5a",
       "size": 304,
       "stored": false,
       "mode": "copy",
@@ -5827,7 +6079,7 @@
     },
     {
       "name": "res/drawable-v23/compat_splash_screen.xml",
-      "sha256": "fa6b5ab791739c10e9ebe2a015500cee238b8c7fcdce2c7a67ea5ed34e042bf3",
+      "sha256": "d47f92fd4b57c4d3e3dd7739dd9e57c78b210c9f25e14fefadd495499d2005c0",
       "size": 1216,
       "stored": false,
       "mode": "copy",
@@ -6943,7 +7195,7 @@
     },
     {
       "name": "res/layout/material_clock_display_divider.xml",
-      "sha256": "545e675bd4933ae518f0c904d8bef3b0e5e5aa7cf2c1fb9c85496b1bd0e69c3b",
+      "sha256": "5e0cc19909300c77e112d1c137611961b05b87ab9e11522c7230cc2146398354",
       "size": 752,
       "stored": false,
       "mode": "copy",
@@ -6952,7 +7204,7 @@
     },
     {
       "name": "res/layout/material_clock_period_toggle.xml",
-      "sha256": "fad92e170fdf4813e3d7cd3eec7b0ec9a2b654e654e394daa68d98fcd540e6e4",
+      "sha256": "74b2f33ea372f902e077d26a2dc569c3566c0890b0e4a725403a6235ae62f7b4",
       "size": 1504,
       "stored": false,
       "mode": "copy",
@@ -7006,7 +7258,7 @@
     },
     {
       "name": "res/layout/material_time_input.xml",
-      "sha256": "09151f6f1a0d008eff9c71f04075f8be799bc35ac9a1b3167f599f076bb53446",
+      "sha256": "67eca4f03d00489bc1a9ca6fddd008397061a7e1a1f6e7a1102580538f5c32f8",
       "size": 1208,
       "stored": false,
       "mode": "copy",
@@ -7024,7 +7276,7 @@
     },
     {
       "name": "res/layout/material_timepicker_dialog.xml",
-      "sha256": "a2adb9c944dcc931fb23c293b003a63c03e47e02537daa97d31797195af07dc8",
+      "sha256": "129be193caf806ed4a5b820526cfbcb92ae6de54a45a64b7b3377cefd2de221a",
       "size": 3184,
       "stored": false,
       "mode": "copy",
@@ -7141,7 +7393,7 @@
     },
     {
       "name": "res/layout/mtrl_calendar_month_navigation.xml",
-      "sha256": "f74d8b8ff9c94a2290b521e40fa256ef5077f2c6d7deae2cc18352808035f760",
+      "sha256": "92d54548f942ae3d901a368c435fbf2dfe4437b8ae362457d159fe9ecf14054a",
       "size": 1748,
       "stored": false,
       "mode": "copy",
@@ -7195,7 +7447,7 @@
     },
     {
       "name": "res/layout/mtrl_picker_actions.xml",
-      "sha256": "d2c8e1489f156979dc2ad4b75894aae82ad87095c527869b3906ac0140a460d1",
+      "sha256": "1a4ff2fe147e3cdae6f1cb61ef3b2d8e0fc411d7d007a586e0e209484cedde08",
       "size": 984,
       "stored": false,
       "mode": "copy",
@@ -7231,7 +7483,7 @@
     },
     {
       "name": "res/layout/mtrl_picker_header_fullscreen.xml",
-      "sha256": "c153c5b0cc4f70a37069ba7dec6e1d45a875c5dbe14cb2d6eaae5836447cf6fe",
+      "sha256": "f399aa46c6b3dfd4499f1a7cc88af51c39e877e449e66c22bd62c84a9e4a33fe",
       "size": 2728,
       "stored": false,
       "mode": "copy",
@@ -7267,7 +7519,7 @@
     },
     {
       "name": "res/layout/mtrl_picker_text_input_date.xml",
-      "sha256": "705539a32b8fbb7e7d5428c77911832f59a6e0adf9c81bd2ff53ac82ef25c634",
+      "sha256": "8e2996bb92b6f2a87ad93b489b1829ba9c22b0666fee7101fbbd6be292849f53",
       "size": 984,
       "stored": false,
       "mode": "copy",
@@ -7276,7 +7528,7 @@
     },
     {
       "name": "res/layout/mtrl_picker_text_input_date_range.xml",
-      "sha256": "11f220080cbf462e61c8f899fd503c89385aec975bf09d2709868b89a860a1e9",
+      "sha256": "df84c1c9af04723511c6f0ef9173a836a495499ccf4fbad84e53d79762e65cdd",
       "size": 1460,
       "stored": false,
       "mode": "copy",
@@ -7447,7 +7699,7 @@
     },
     {
       "name": "res/layout/test_toolbar_custom_background.xml",
-      "sha256": "223e77ba71cf342eaf6ad5fc26b405ddff2ec7b9c2f438be9fc349348601261c",
+      "sha256": "9465246bf928bcf40a6912dbf8324f48ffa06d0574e93fd1690552a54caada5d",
       "size": 400,
       "stored": false,
       "mode": "copy",
@@ -7519,7 +7771,7 @@
     },
     {
       "name": "res/layout-land/material_clock_period_toggle_land.xml",
-      "sha256": "465a77581ea5ad015f4ed253321048bebd74e8ef5802719353d6c45e41982dd5",
+      "sha256": "1477e5d3b1e4d762d3565bb1891d1c3ba5c11cc25c7f5b521108f09b293494f9",
       "size": 1276,
       "stored": false,
       "mode": "copy",
@@ -7627,7 +7879,7 @@
     },
     {
       "name": "res/mipmap-anydpi-v26/ic_launcher.xml",
-      "sha256": "76fd307228fd68d6740bc6890a0a2cc8fb8ca39936d4ad3ef87297a4c8434e14",
+      "sha256": "dac1aecb2e986bdb3a589a16b0eb696d224fe80b8d20faf5812bb8399de5a267",
       "size": 548,
       "stored": false,
       "mode": "copy",
@@ -7636,7 +7888,7 @@
     },
     {
       "name": "res/mipmap-anydpi-v26/ic_launcher_round.xml",
-      "sha256": "2767419f42d76e8df15a98a6a8fb8d5ec56cec44de62dbf0a34c75690775f272",
+      "sha256": "c8cc519af4d05c8bc554f77b706e87d2cc4657ec1507e08573162961f4474a36",
       "size": 548,
       "stored": false,
       "mode": "copy",
@@ -7888,7 +8140,7 @@
     },
     {
       "name": "assets/datadog.buildId",
-      "sha256": "b7d755f96ce75c03b0b1b15b5be717761b9b8b6fed60c770fdac2758d24fb370",
+      "sha256": "2b472df03c5a5494350c8553b7da61653259deeca7bf2307f9722608ac9316ee",
       "size": 36,
       "stored": true,
       "mode": "copy",
@@ -7933,8 +8185,8 @@
     },
     {
       "name": "assets/dexopt/baseline.prof",
-      "sha256": "46099fba78eb26ea80e0a20af6f3f5d32039425318d7f75a40602e8b63a3fed6",
-      "size": 16549,
+      "sha256": "89b3e677b9d3a54224a7350297528200b07d0c01cbdf50f68adc8d789ac31315",
+      "size": 16630,
       "stored": true,
       "mode": "copy",
       "module": "base.apk",
@@ -7942,8 +8194,8 @@
     },
     {
       "name": "assets/dexopt/baseline.profm",
-      "sha256": "f65dcdc688c75ee18fcde1a278d10beeb1561c6363ae0bdfb653fc211e6e4733",
-      "size": 1965,
+      "sha256": "b1bfa286bd94597c26290b5b854c828a7d7f746cbbe6a382ef7f21495aabdcb7",
+      "size": 2011,
       "stored": true,
       "mode": "copy",
       "module": "base.apk",
@@ -7955,7 +8207,7 @@
       "size": 914,
       "stored": false,
       "mode": "own",
-      "asset": "own-0879.gz",
+      "asset": "own-0907.gz",
       "patchSha256": "a7789abdd63ac153d672e39715dc788da2e89c18387610ba35acdb30263762e3"
     },
     {
@@ -7964,7 +8216,7 @@
       "size": 810,
       "stored": false,
       "mode": "own",
-      "asset": "own-0880.gz",
+      "asset": "own-0908.gz",
       "patchSha256": "4a69c20f0ec228c7e6f9f0a884135f4c30d5588da16abd3f84f8c7de5f0b652e"
     },
     {
@@ -7982,7 +8234,7 @@
       "size": 1560,
       "stored": false,
       "mode": "own",
-      "asset": "own-0882.gz",
+      "asset": "own-0910.gz",
       "patchSha256": "76949f149848c667d95339c856ac432ecbed7096ffc70cbf3bb2c9fd5be1a083"
     },
     {
@@ -7991,7 +8243,7 @@
       "size": 783,
       "stored": false,
       "mode": "own",
-      "asset": "own-0883.gz",
+      "asset": "own-0911.gz",
       "patchSha256": "28e1afaf6a6ef47ce8bb1055c9b959b478ca935f6ade96ec4a949b881bb7c6c3"
     },
     {
