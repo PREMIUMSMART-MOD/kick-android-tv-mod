@@ -9,14 +9,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PREMIUMSMART-MOD/kick-android-tv-mod/releases/latest/download/Kick-Android-TV-Patcher.apk"><img src="https://img.shields.io/badge/Download_the_patcher-APK-57FD1C?style=for-the-badge&logo=android&logoColor=white&labelColor=0B0F0C" alt="Download the patcher APK"></a>
+  <a href="https://github.com/PREMIUMSMART-MOD/kick-android-tv-mod/releases/latest/download/Kick-Android-TV-Patcher.apk"><img src="docs/images/badges/download.svg" alt="Download the patcher APK for Android TV"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Patcher-0.1.2-57FD1C?style=flat-square&labelColor=0B0F0C" alt="Patcher 0.1.2">
-  <img src="https://img.shields.io/badge/Kick-1.13.1_(213)-57FD1C?style=flat-square&labelColor=0B0F0C" alt="Kick 1.13.1 (213)">
-  <img src="https://img.shields.io/badge/Android_TV-8.0%2B-57FD1C?style=flat-square&labelColor=0B0F0C" alt="Android TV 8.0+">
-  <img src="https://img.shields.io/github/downloads/PREMIUMSMART-MOD/kick-android-tv-mod/total?style=flat-square&label=Release%20asset%20downloads&color=57FD1C&labelColor=0B0F0C" alt="Downloads across all release assets">
+  <img src="docs/images/badges/patcher.svg" alt="Patcher 0.1.2">
+  <img src="docs/images/badges/kick.svg" alt="Kick 1.13.1 (213)">
+  <img src="docs/images/badges/android-tv.svg" alt="Android TV 8.0+">
+  <img src="docs/images/badges/downloads.svg" alt="Downloads 11">
 </p>
 
 <p align="center">
@@ -115,7 +115,10 @@ The player and preferences images were captured on Kick 1.11.0. [Screenshot deta
 python maintainer/prepare_profile.py --apkm ORIGINAL.apkm --tested-mod LOCALLY_TESTED_MOD.apk --out app/assets/profile
 python tests/verify_profile.py --apkm ORIGINAL.apkm --tested-mod LOCALLY_TESTED_MOD.apk
 python maintainer/build.py --debug
+python maintainer/badges.py
 ```
+
+`badges.py` redraws the README badges in `docs/images/badges/` from the versions in this repository and the patcher APK download count, and updates their alt text. Run it with each release; it needs `fontTools`.
 
 The profile contains per-entry copy instructions, compressed binary deltas and original mod additions. It contains no complete Kick APK or input modules. The decoder operates on files and streams rather than holding the complete APK in memory. Source hashes and reconstructed entry hashes are checked; the signed APK is verified again before it becomes the installable result.
 
