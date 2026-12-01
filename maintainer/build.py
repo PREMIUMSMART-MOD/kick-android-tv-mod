@@ -27,7 +27,7 @@ def main() -> None:
     parser.add_argument("--debug", action="store_true")
     parser.add_argument("--signing-keystore", type=Path)
     parser.add_argument("--signing-alias", default="patcher")
-    parser.add_argument("--version-code", type=int, default=4)
+    parser.add_argument("--version-code", type=int, default=5)
     parser.add_argument("--version-name", default="0.1.2")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()

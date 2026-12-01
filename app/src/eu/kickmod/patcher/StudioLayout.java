@@ -47,6 +47,7 @@ final class StudioLayout {
     long seconds;
 
     private final Ui ui;
+    private final Ui.Wallpaper wallpaper;
     private final SupportProfile support;
     private final FrameLayout stage, pipeline;
     private final FrameLayout[] page = new FrameLayout[4];
@@ -59,7 +60,7 @@ final class StudioLayout {
     private final View lens, readyFull, readyEmpty;
     private final ValueAnimator spin = ValueAnimator.ofFloat(0, 360);
     private final Runnable hideToast;
-    private int section, shown = -1, activePhase;
+    private int section, shown = -1;
     private boolean working, presenting, hasResult;
     private FrameLayout sheet;
     private View sheetReturn;
@@ -69,7 +70,8 @@ final class StudioLayout {
         this.support = support;
         ui = new Ui(activity);
         root = ui.frame();
-        root.setBackground(ui.new Wallpaper());
+        wallpaper = ui.new Wallpaper();
+        root.setBackground(wallpaper);
         stage = ui.frame();
         root.addView(stage, new FrameLayout.LayoutParams(ui.p(1920), ui.p(1080), Gravity.CENTER));
 
@@ -176,22 +178,24 @@ final class StudioLayout {
         goPatch = ui.pill("Go to Patch", null, "arrow_right", true, false);
         actions(empty, 598, goPatch);
 
+        // Pasek kafli ma zapas na cienie (56 px nad i 60 pod kaflami), bo przy wygaszaniu idzie przez warstwe sprzetowa,
+        // ktora obcina wszystko poza swoimi granicami.
         pipeline = ui.frame();
-        ui.place(stage, pipeline, 80, 856, 1760, 164);
+        ui.place(stage, pipeline, 0, 800, 1920, 280);
         String[][] tileText = {{"package", "Original APKM", "Kick for Android TV " + support.version}, {"spark", "6 modifications", "Applied and signed on this TV"},
             {"tv", "Your mod", "Installs beside the official app"}};
         for (int i = 0; i < tiles.length; i++) {
             tiles[i] = ui.new Tile(tileText[i][0], tileText[i][1], tileText[i][2]);
-            ui.place(pipeline, tiles[i], 610 * i, 0, 540, 164);
+            ui.place(pipeline, tiles[i], 80 + 610 * i, 56, 540, 164);
             if (i == 0) continue;
             ImageView chevron = new ImageView(activity);
             Drawable arrow = ui.icon("chevron_right");
             arrow.setTint(Ui.white(.36f));
             chevron.setImageDrawable(arrow);
-            ui.place(pipeline, chevron, 610 * i - 53, 64, 36, 36);
+            ui.place(pipeline, chevron, 80 + 610 * i - 53, 56 + 64, 36, 36);
         }
 
-        toast = ui.text("", 26, Ui.WHITE, ui.inter500);
+        toast = ui.flatText("", 26, Ui.WHITE, ui.inter500);
         toast.setBackground(ui.glass().base(Ui.tint(0x0c1611, .92f)).stroke(Ui.white(.18f)).highlight(Ui.white(.3f)).shadow(Ui.black(.85f), 60, -20, 30));
         toast.setGravity(Gravity.CENTER_VERTICAL);
         toast.setMaxLines(1);
@@ -206,11 +210,7 @@ final class StudioLayout {
         spin.setDuration(1000);
         spin.setRepeatCount(ValueAnimator.INFINITE);
         spin.setInterpolator(new LinearInterpolator());
-        spin.addUpdateListener(animation -> {
-            float degrees = (float) animation.getAnimatedValue();
-            ring.spin(degrees);
-            phaseIcons[activePhase].spin(degrees);
-        });
+        spin.addUpdateListener(animation -> ring.spin((float) animation.getAnimatedValue()));   // tylko zapis kopii (bez procentu)
         updateState("Updates", false);
         present(0, null);
     }
@@ -243,14 +243,13 @@ final class StudioLayout {
             step.setAlpha(value && step != nav[1] ? .4f : 1f);
         }
         Ui.enable(updates, !value);
-        pipeline.animate().alpha(value ? 0 : 1).translationY(value ? ui.p(30) : 0).setDuration(300).setInterpolator(Ui.EASE).start();
+        pipeline.animate().alpha(value ? 0 : 1).translationY(value ? ui.p(30) : 0).setDuration(300).setInterpolator(Ui.EASE).withLayer().start();
         if (value) {
             ring.reset(false);
             phaseRow.setVisibility(View.VISIBLE);
             workDetail.setText("Keep the patcher open. Your original file stays unchanged.");
             phases(0);
             show(WORK);
-            if (!spin.isStarted()) spin.start();
         } else {
             spin.cancel();
             show(section == 0 ? START : section == 1 ? PATCH : READY);
@@ -271,6 +270,7 @@ final class StudioLayout {
     void saving() {
         working(true);
         ring.reset(true);
+        if (!spin.isStarted()) spin.start();
         phaseRow.setVisibility(View.GONE);
         workTitle.setText("Saving your copy");
         workDetail.setText("Keep the patcher open while the APK is written.");
@@ -323,7 +323,7 @@ final class StudioLayout {
         if (shown != index) {
             page[index].setAlpha(0);
             page[index].setTranslationY(ui.p(26));
-            page[index].animate().alpha(1).translationY(0).setDuration(320).setInterpolator(Ui.EASE).start();
+            page[index].animate().alpha(1).translationY(0).setDuration(320).setInterpolator(Ui.EASE).withLayer().start();
             shown = index;
         }
         moveLens(step);
@@ -359,7 +359,6 @@ final class StudioLayout {
     }
 
     private void phases(int active) {
-        activePhase = active;
         workTitle.setText(PHASES[active]);
         for (int i = 0; i < phaseChips.length; i++) {
             phaseIcons[i].state(i < active ? Ui.PhaseIcon.DONE : i == active ? Ui.PhaseIcon.ACTIVE : Ui.PhaseIcon.WAITING);
@@ -532,22 +531,24 @@ final class StudioLayout {
         sheetReturn = activity.getCurrentFocus();
         FrameLayout overlay = ui.frame();
         overlay.setClickable(true);
-        Bitmap blurred = Ui.backdrop(root);
-        overlay.setBackground(new LayerDrawable(new Drawable[]{new BitmapDrawable(activity.getResources(), blurred), new ColorDrawable(Ui.tint(0x020604, .62f))}));
+        // Tlo okna: gotowa tapeta pod przyciemnieniem. Wczesniej liczone bylo rozmycie calego ekranu (do 150 ms na boxie).
+        Bitmap backdrop = wallpaper.bitmap(root.getWidth(), root.getHeight());
+        overlay.setBackground(new LayerDrawable(new Drawable[]{new BitmapDrawable(activity.getResources(), backdrop), new ColorDrawable(Ui.tint(0x020604, .62f))}));
         stage.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
         root.addView(overlay, new FrameLayout.LayoutParams(MATCH, MATCH));
-        LinearLayout panel = new LinearLayout(activity);
+        LinearLayout panel = new LinearLayout(activity) {
+            @Override public boolean hasOverlappingRendering() { return false; }
+        };
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setClipChildren(false);
         panel.setClipToPadding(false);
         panel.setBackground(ui.sheet());
         panel.setPadding(ui.p(56), ui.p(56), ui.p(56), ui.p(50));
         overlay.addView(panel, new FrameLayout.LayoutParams(ui.p(width), WRAP, Gravity.CENTER));
-        overlay.setAlpha(0);
-        overlay.animate().alpha(1).setDuration(220).start();
+        panel.setAlpha(0);
         panel.setScaleX(.95f);
         panel.setScaleY(.95f);
-        panel.animate().scaleX(1).scaleY(1).setDuration(360).setInterpolator(Ui.SPRING).start();
+        panel.animate().alpha(1).scaleX(1).scaleY(1).setDuration(360).setInterpolator(Ui.SPRING).start();
         sheet = overlay;
         return panel;
     }

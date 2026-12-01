@@ -1,6 +1,5 @@
 package eu.kickmod.patcher;
 
-import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
@@ -26,7 +25,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.Interpolator;
-import android.view.animation.LinearInterpolator;
 import android.view.animation.PathInterpolator;
 import android.widget.Button;
 import android.widget.FrameLayout;
@@ -91,7 +89,17 @@ final class Ui {
     }
 
     TextView text(CharSequence value, float size, int color, Typeface face) {
-        TextView view = new TextView(activity);
+        return style(new TextView(activity), value, size, color, face);
+    }
+
+    /** Napis z animowana przezroczystoscia: bez bufora poza ekranem w kazdej klatce. */
+    TextView flatText(CharSequence value, float size, int color, Typeface face) {
+        return style(new TextView(activity) {
+            @Override public boolean hasOverlappingRendering() { return false; }
+        }, value, size, color, face);
+    }
+
+    private TextView style(TextView view, CharSequence value, float size, int color, Typeface face) {
         view.setText(value);
         view.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * u);
         view.setTextColor(color);
@@ -173,9 +181,14 @@ final class Ui {
             .stroke(white(.17f)).highlight(white(.36f)).shadow(black(.9f), 120, -30, 60);
     }
 
-    /** Przycisk-pigulka: szklo w spoczynku, pelna limonka pod pilotem. */
+    /**
+     * Przycisk-pigulka: szklo w spoczynku, pelna limonka pod pilotem. Wylaczony przycisk ma przezroczystosc 0.4,
+     * wiec rysuje sie bez bufora poza ekranem (inaczej HWUI tworzylby go w kazdej klatce).
+     */
     Button pill(String text, String before, String after, boolean primary, boolean small) {
-        Button view = new Button(activity);
+        Button view = new Button(activity) {
+            @Override public boolean hasOverlappingRendering() { return false; }
+        };
         view.setId(View.generateViewId());
         view.setText(label(text, before, after, small ? 28 : 32, small ? 14 : 16));
         view.setContentDescription(text);
@@ -375,8 +388,13 @@ final class Ui {
         @Override public void draw(Canvas canvas) {
             Rect bounds = getBounds();
             if (bounds.isEmpty()) return;
-            if (cache == null) cache = render(bounds.width(), bounds.height());
-            canvas.drawBitmap(cache, null, bounds, paint);
+            canvas.drawBitmap(bitmap(bounds.width(), bounds.height()), null, bounds, paint);
+        }
+
+        /** Gotowa tapeta (pol rozdzielczosci); sluzy tez za tlo okien zamiast liczenia rozmycia calego ekranu. */
+        Bitmap bitmap(int width, int height) {
+            if (cache == null) cache = render(Math.max(1, width), Math.max(1, height));
+            return cache;
         }
 
         private Bitmap render(int width, int height) {
@@ -485,6 +503,9 @@ final class Ui {
 
         @Override public CharSequence getAccessibilityClassName() { return Button.class.getName(); }
 
+        /** W trakcie pracy kroki sa przygaszone; bez tego kazda klatka szlaby przez bufor poza ekranem. */
+        @Override public boolean hasOverlappingRendering() { return false; }
+
         @Override protected void onDraw(Canvas canvas) {
             boolean focused = isFocused();
             if (focused) {
@@ -518,34 +539,29 @@ final class Ui {
         }
     }
 
-    /** Pierscien postepu z procentem w srodku; w trybie bez procentu kreci sie luk. */
+    /**
+     * Pierscien postepu z procentem w srodku; w trybie bez procentu kreci sie luk. Procent rysuje sie od razu, bez
+     * animacji: kazda klatka przerysowuje caly ekran, a na boxie zabiera to procesor patchowaniu (pomiar 1.12.2026).
+     */
     final class Ring extends View {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF arc = new RectF();
-        private float shown, angle;
-        private int target;
+        private float angle;
+        private int shown;
         private boolean spinning;
-        private ValueAnimator animator;
 
         Ring() { super(activity); }
 
         void progress(int percent) {
+            int value = Math.max(0, Math.min(100, percent));
+            if (!spinning && value == shown) return;
             spinning = false;
-            if (percent == target && animator != null) return;
-            target = percent;
-            if (animator != null) animator.cancel();
-            animator = ValueAnimator.ofFloat(shown, percent);
-            animator.setDuration(percent < shown ? 0 : 160);
-            animator.setInterpolator(new LinearInterpolator());
-            animator.addUpdateListener(a -> { shown = (float) a.getAnimatedValue(); invalidate(); });
-            animator.start();
+            shown = value;
+            invalidate();
         }
 
         void reset(boolean indeterminate) {
-            if (animator != null) animator.cancel();
-            animator = null;
             shown = 0;
-            target = 0;
             spinning = indeterminate;
             invalidate();
         }
@@ -567,11 +583,11 @@ final class Ui {
             paint.setColor(LIME);
             paint.setShadowLayer(19 * u, 0, 0, lime(.5f));
             if (spinning) canvas.drawArc(arc, angle - 90, 96, false, paint);
-            else if (shown > 0) canvas.drawArc(arc, -90, 360 * Math.min(100, shown) / 100f, false, paint);
+            else if (shown > 0) canvas.drawArc(arc, -90, 3.6f * shown, false, paint);
             paint.clearShadowLayer();
             paint.setStyle(Paint.Style.FILL);
             if (spinning) return;
-            String value = String.valueOf(Math.round(shown));
+            String value = String.valueOf(shown);
             paint.setTypeface(tight700);
             paint.setTextSize(124 * u);
             paint.setLetterSpacing(-.04f);
@@ -591,17 +607,22 @@ final class Ui {
         }
     }
 
-    /** Znaczek fazy: puste kolko (czeka), krecacy sie luk (trwa), ptaszek (zrobione). */
+    /**
+     * Znaczek fazy: puste kolko (czeka), limonkowe kolko z kropka (trwa), ptaszek (zrobione). Bez animacji, bo
+     * krecacy sie znaczek wymuszal przerysowanie calego ekranu ~47 razy na sekunde przez cale patchowanie.
+     */
     final class PhaseIcon extends Drawable {
         static final int WAITING = 0, ACTIVE = 1, DONE = 2;
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF arc = new RectF();
         private final Drawable check = icon("check");
         private int state;
-        private float angle;
 
-        void state(int value) { state = value; invalidateSelf(); }
-        void spin(float degrees) { if (state == ACTIVE) { angle = degrees; invalidateSelf(); } }
+        void state(int value) {
+            if (state == value) return;
+            state = value;
+            invalidateSelf();
+        }
 
         @Override public void draw(Canvas canvas) {
             Rect bounds = getBounds();
@@ -618,7 +639,9 @@ final class Ui {
             paint.setStrokeCap(Paint.Cap.ROUND);
             if (state == ACTIVE) {
                 paint.setColor(LIME);
-                canvas.drawArc(arc, angle - 90, 90, false, paint);
+                canvas.drawOval(arc, paint);
+                paint.setStyle(Paint.Style.FILL);
+                canvas.drawCircle(arc.centerX(), arc.centerY(), size * 3.5f / 24f, paint);
             } else {
                 paint.setColor(white(.5f));
                 canvas.drawOval(arc, paint);
@@ -650,6 +673,9 @@ final class Ui {
             state(false, false);
         }
 
+        /** Przygaszony kafel (0.6 i 0.86) rysuje sie bez bufora poza ekranem w kazdej klatce. */
+        @Override public boolean hasOverlappingRendering() { return false; }
+
         /** Biezacy kafel swieci obrysem, zrobiony dostaje limonkowy ptaszek (jedno nie wyklucza drugiego). */
         void state(boolean current, boolean done) {
             Glass back = panel(46);
@@ -661,38 +687,4 @@ final class Ui {
         }
     }
 
-    /** Rozmyta, przyciemniona kopia ekranu pod okno: jednorazowa, w 1/8 rozdzielczosci. */
-    static Bitmap backdrop(View source) {
-        int width = Math.max(1, source.getWidth() / 8), height = Math.max(1, source.getHeight() / 8);
-        Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(bitmap);
-        canvas.scale(width / (float) Math.max(1, source.getWidth()), height / (float) Math.max(1, source.getHeight()));
-        source.draw(canvas);
-        int[] pixels = new int[width * height], buffer = new int[width * height];
-        bitmap.getPixels(pixels, 0, width, 0, 0, width, height);
-        for (int pass = 0; pass < 3; pass++) {
-            box(pixels, buffer, width, height, 3, true);
-            box(buffer, pixels, width, height, 3, false);
-        }
-        bitmap.setPixels(pixels, 0, width, 0, 0, width, height);
-        return bitmap;
-    }
-
-    private static void box(int[] from, int[] to, int width, int height, int radius, boolean horizontal) {
-        int lines = horizontal ? height : width, length = horizontal ? width : height, step = horizontal ? 1 : width;
-        for (int line = 0; line < lines; line++) {
-            int start = horizontal ? line * width : line;
-            for (int i = 0; i < length; i++) {
-                int r = 0, g = 0, b = 0, count = 0;
-                for (int k = Math.max(0, i - radius); k <= Math.min(length - 1, i + radius); k++) {
-                    int color = from[start + k * step];
-                    r += (color >> 16) & 255;
-                    g += (color >> 8) & 255;
-                    b += color & 255;
-                    count++;
-                }
-                to[start + i * step] = 0xff000000 | ((r / count) << 16) | ((g / count) << 8) | (b / count);
-            }
-        }
-    }
 }
